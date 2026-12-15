@@ -319,6 +319,24 @@ async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '64kb' }));
+  app.use(
+    [
+      '/manifest.webmanifest',
+      '/sw.js',
+      '/registerSW.js',
+      '/pwa-192x192.png',
+      '/pwa-512x512.png',
+      '/pwa-maskable-512x512.png',
+      '/apple-touch-icon.png',
+      '/icon.svg',
+      '/screenshot-wide.jpg',
+      '/screenshot-mobile.jpg',
+    ],
+    (_req: Request, res: Response, next: NextFunction) => {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      next();
+    },
+  );
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });

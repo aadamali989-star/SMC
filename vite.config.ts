@@ -28,9 +28,17 @@ export default defineConfig(() => {
           theme_color: '#0F2547',
           background_color: '#0F2547',
           display: 'standalone',
+          display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
           orientation: 'any',
+          dir: 'ltr',
+          lang: 'en',
           start_url: '/',
           scope: '/',
+          categories: ['education', 'productivity'],
+          prefer_related_applications: false,
+          launch_handler: {
+            client_mode: ['focus-existing', 'auto'],
+          },
           icons: [
             {
               src: '/pwa-192x192.png',
@@ -55,6 +63,37 @@ export default defineConfig(() => {
               sizes: 'any',
               type: 'image/svg+xml',
               purpose: 'any',
+            },
+          ],
+          screenshots: [
+            {
+              src: '/screenshot-wide.jpg',
+              sizes: '1376x768',
+              type: 'image/jpeg',
+              form_factor: 'wide',
+              label: 'Skylight Modern College Admin & Campus Dashboard',
+            },
+            {
+              src: '/screenshot-mobile.jpg',
+              sizes: '768x1376',
+              type: 'image/jpeg',
+              form_factor: 'narrow',
+              label: 'Skylight Modern College Mobile Portal',
+            },
+          ],
+          shortcuts: [
+            {
+              name: 'SMC Portal',
+              short_name: 'Portal',
+              description: 'Open Skylight Modern College Portal',
+              url: '/',
+              icons: [
+                {
+                  src: '/pwa-192x192.png',
+                  sizes: '192x192',
+                  type: 'image/png',
+                },
+              ],
             },
           ],
         },
