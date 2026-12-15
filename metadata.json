@@ -1,0 +1,6 @@
+{
+  "name": "SMC | Skylight Modern College",
+  "description": "Skylight Modern College (Baidoa, Somalia) School Management System with role-based portals, SIS, Saturday–Thursday timetables, attendance, grading, and fee receipts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
